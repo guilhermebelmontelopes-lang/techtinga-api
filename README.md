@@ -10,12 +10,16 @@ cd techtinga-api
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+copy .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+notepad .env
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-No Linux e no macOS, ative com `source venv/bin/activate`. O admin fica em http://127.0.0.1:8000/admin/.
+Precisa do Python 3.12 ou mais novo. Cole a chave gerada em `SECRET_KEY` no `.env`, que não vai para o GitHub.
+No Linux e no macOS, use `python3` para criar o venv, ative com `source venv/bin/activate` e use `cp` no lugar de `copy`. O admin fica em http://127.0.0.1:8000/admin/.
 
 ## Importar o CSV
 
@@ -29,6 +33,12 @@ Com o `techtinga.csv`, a primeira importação salva 658 tarefas e descarta 442 
 Rodar de novo não duplica as tarefas.
 
 Os projetos do CSV já começaram, por isso a importação não cobra início a partir de hoje.
+
+## Testes
+
+```powershell
+python manage.py test
+```
 
 ## API
 
@@ -63,12 +73,16 @@ cd techtinga-api
 python -m venv venv
 .\venv\Scripts\Activate.ps1
 python -m pip install -r requirements.txt
+copy .env.example .env
+python -c "import secrets; print(secrets.token_urlsafe(50))"
+notepad .env
 python manage.py migrate
 python manage.py createsuperuser
 python manage.py runserver
 ```
 
-On Linux and macOS, activate with `source venv/bin/activate`. The admin is at http://127.0.0.1:8000/admin/.
+Requires Python 3.12 or newer. Paste the generated key into `SECRET_KEY` in `.env`, which is not committed.
+On Linux and macOS, use `python3` to create the venv, activate with `source venv/bin/activate` and use `cp` instead of `copy`. The admin is at http://127.0.0.1:8000/admin/.
 
 ## Importing the CSV
 
@@ -82,6 +96,12 @@ With `techtinga.csv`, the first import saves 658 tasks and discards 442 rows.
 Running it again does not duplicate tasks.
 
 The projects in the CSV have already started, so the import does not require a start date of today or later.
+
+## Tests
+
+```powershell
+python manage.py test
+```
 
 ## API
 
