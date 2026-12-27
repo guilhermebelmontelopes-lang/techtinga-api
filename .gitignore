@@ -4,3 +4,4 @@ db.sqlite3
 .env
 *.log
 banco_techtinga.sqlite3
+linhas_descartadas.csv

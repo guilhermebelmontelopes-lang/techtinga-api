@@ -6,6 +6,7 @@ from django.db import models
 from django.utils import timezone
 
 from gestao.enumerations import TipoProjeto
+from gestao.managers import ProjetoManager
 
 
 class Projeto(models.Model):
@@ -21,6 +22,8 @@ class Projeto(models.Model):
     fim = models.DateField(null=True, blank=True)
     orcamento = models.DecimalField('orçamento', max_digits=10, decimal_places=2)
     ativo = models.BooleanField(default=True)
+
+    objects = ProjetoManager()
 
     # o importador do CSV muda para True, porque os projetos de lá já começaram
     importado = False

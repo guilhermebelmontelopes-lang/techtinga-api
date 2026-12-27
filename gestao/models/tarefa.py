@@ -7,6 +7,7 @@ from django.db import models
 from django.utils import timezone
 
 from gestao.enumerations import LinguagemProgramacao, Status
+from gestao.managers import TarefaManager
 from .projeto import Projeto
 
 
@@ -32,6 +33,8 @@ class Tarefa(models.Model):
                                    validators=[MinLengthValidator(3)])
     criacao = models.DateTimeField('criação')
     conclusao = models.DateTimeField('conclusão', null=True, blank=True)
+
+    objects = TarefaManager()
 
     def __str__(self):
         criacao = timezone.localtime(com_fuso(self.criacao)).strftime('%d/%m/%Y')
