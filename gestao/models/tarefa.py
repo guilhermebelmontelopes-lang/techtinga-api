@@ -48,7 +48,10 @@ class Tarefa(models.Model):
     def clean(self):
         super().clean()
         erros = {}
-        projeto = self.projeto if self.projeto_id else None
+        # no admin o projeto pode estar na tela e ainda não ter sido salvo
+        projeto = self._state.fields_cache.get('projeto')
+        if projeto is None and self.projeto_id:
+            projeto = self.projeto
 
         if isinstance(self.criacao, datetime):
             criacao = com_fuso(self.criacao)
@@ -59,7 +62,7 @@ class Tarefa(models.Model):
 
         # projeto parado não recebe tarefa nova (nem tarefa vinda de outro projeto)
         if projeto and (not projeto.ativo or projeto.fim):
-            tarefa_nova = not Tarefa.objects.filter(pk=self.pk, projeto=projeto).exists()
+            tarefa_nova = not Tarefa.objects.filter(pk=self.pk, projeto_id=projeto.pk).exists()
             if tarefa_nova:
                 erros['projeto'] = 'Projeto inativo ou finalizado não aceita tarefas.'
 

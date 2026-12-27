@@ -23,3 +23,9 @@ class TarefaManager(models.Manager):
 
         # ordenar por status primeiro deixa as tarefas agrupadas
         return self.filter(responsavel__iexact=responsavel.strip()).order_by('status', 'criacao')
+
+    def listar_tarefas_ano(self, ano):
+        # tarefas criadas ou concluídas no ano
+        no_ano = models.Q(criacao__year=ano) | models.Q(conclusao__year=ano)
+        return self.filter(no_ano).select_related('projeto').order_by(
+            'projeto__inicio', 'projeto_id', 'criacao')

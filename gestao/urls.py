@@ -13,4 +13,5 @@ urlpatterns = [
     path('projetos/por-linguagem/', views.projetos_por_linguagem),
     path('projetos/<int:pk>/tarefas/', views.tarefas_do_projeto),
     path('tarefas/colaborador/', views.tarefas_do_colaborador),
+    path('relatorio/ano/', views.relatorio_ano),
 ] + rotas.urls

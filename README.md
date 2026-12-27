@@ -40,6 +40,7 @@ Os projetos do CSV já começaram, por isso a importação não cobra início a 
 | GET /api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=PYTHON | projetos por linguagem | não |
 | GET /api/projetos/ID/tarefas/ | tarefas de um projeto | não |
 | GET /api/tarefas/colaborador/?responsavel=Bruno Costa | tarefas de um colaborador | não |
+| GET /api/relatorio/ano/?ano=2026 | relatório anual com totais por status | não |
 
 ```powershell
 curl.exe -X POST http://127.0.0.1:8000/api/token/ -d "username=USUARIO&password=SENHA"
@@ -92,6 +93,7 @@ The projects in the CSV have already started, so the import does not require a s
 | GET /api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=PYTHON | projects by language | no |
 | GET /api/projetos/ID/tarefas/ | tasks of a project | no |
 | GET /api/tarefas/colaborador/?responsavel=Bruno Costa | tasks of a team member | no |
+| GET /api/relatorio/ano/?ano=2026 | yearly report with totals per status | no |
 
 Send the token in the header `Authorization: Token YOUR_TOKEN`.
 Errors: 400 invalid parameter, 401 no token, 403 no permission, 404 not found, 405 method not allowed.

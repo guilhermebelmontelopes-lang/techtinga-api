@@ -110,6 +110,9 @@ USE_TZ = True
 
 STATIC_URL = 'static/'
 
+# o admin envia muitos campos quando o projeto tem várias tarefas
+DATA_UPLOAD_MAX_NUMBER_FIELDS = 5000
+
 
 # Tipo padrão do id das tabelas
 DEFAULT_AUTO_FIELD = 'django.db.models.BigAutoField'
