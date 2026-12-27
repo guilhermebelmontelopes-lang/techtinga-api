@@ -30,6 +30,24 @@ Rodar de novo não duplica as tarefas.
 
 Os projetos do CSV já começaram, por isso a importação não cobra início a partir de hoje.
 
+## API
+
+| Método e rota | O que faz | Autenticação |
+|---|---|---|
+| POST /api/token/ | devolve o token (username e password) | não |
+| GET, POST /api/projetos/ | lista e cria projetos | token |
+| GET, PUT, PATCH, DELETE /api/projetos/ID/ | vê, altera e exclui | token |
+| GET /api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=PYTHON | projetos por linguagem | não |
+| GET /api/projetos/ID/tarefas/ | tarefas de um projeto | não |
+| GET /api/tarefas/colaborador/?responsavel=Bruno Costa | tarefas de um colaborador | não |
+
+```powershell
+curl.exe -X POST http://127.0.0.1:8000/api/token/ -d "username=USUARIO&password=SENHA"
+curl.exe http://127.0.0.1:8000/api/projetos/ -H "Authorization: Token SEU_TOKEN"
+```
+
+Erros: 400 parâmetro inválido, 401 sem token, 403 sem permissão, 404 não encontrado, 405 método não permitido.
+
 ---
 
 # TechTinga (English)
@@ -63,3 +81,17 @@ With `techtinga.csv`, the first import saves 658 tasks and discards 442 rows.
 Running it again does not duplicate tasks.
 
 The projects in the CSV have already started, so the import does not require a start date of today or later.
+
+## API
+
+| Method and route | What it does | Authentication |
+|---|---|---|
+| POST /api/token/ | returns the token (username and password) | no |
+| GET, POST /api/projetos/ | list and create projects | token |
+| GET, PUT, PATCH, DELETE /api/projetos/ID/ | read, update and delete | token |
+| GET /api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=PYTHON | projects by language | no |
+| GET /api/projetos/ID/tarefas/ | tasks of a project | no |
+| GET /api/tarefas/colaborador/?responsavel=Bruno Costa | tasks of a team member | no |
+
+Send the token in the header `Authorization: Token YOUR_TOKEN`.
+Errors: 400 invalid parameter, 401 no token, 403 no permission, 404 not found, 405 method not allowed.
