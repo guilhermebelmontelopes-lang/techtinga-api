@@ -59,6 +59,13 @@ curl.exe http://127.0.0.1:8000/api/projetos/ -H "Authorization: Token SEU_TOKEN"
 
 Erros: 400 parâmetro inválido, 401 sem token, 403 sem permissão, 404 não encontrado, 405 método não permitido.
 
+Todas as requisições, com o código esperado, estão em [docs/api.http](docs/api.http).
+
+Valores aceitos: tipo_projeto (WEB, MOBILE, DESKTOP, API, LIBRARY, DATA_SCIENCE, AI).
+Linguagem (PYTHON, JS, JAVA, CSHARP, CPLUSPLUS, C, PHP, DART). Status (PENDING, DOING, DONE, BLOCKED, DELAYED).
+
+Limitações: a API não tem CRUD de tarefas (use o admin) nem paginação.
+
 ---
 
 # TechTinga (English)
@@ -117,3 +124,10 @@ python manage.py test
 
 Send the token in the header `Authorization: Token YOUR_TOKEN`.
 Errors: 400 invalid parameter, 401 no token, 403 no permission, 404 not found, 405 method not allowed.
+
+All requests, with the expected status codes, are in [docs/api.http](docs/api.http).
+
+Accepted values: tipo_projeto (WEB, MOBILE, DESKTOP, API, LIBRARY, DATA_SCIENCE, AI).
+Language (PYTHON, JS, JAVA, CSHARP, CPLUSPLUS, C, PHP, DART). Status (PENDING, DOING, DONE, BLOCKED, DELAYED).
+
+Limitations: the API has no task CRUD (use the admin) and no pagination.

@@ -1,0 +1,103 @@
+# Troque usuario e senha e rode na ordem. O token e o id vêm das respostas.
+@host = http://127.0.0.1:8000
+@usuario = SEU_USUARIO
+@senha = SUA_SENHA
+@token = COLE_O_TOKEN
+@id = COLE_O_ID
+
+### Pegar o token
+# esperado: 200
+POST {{host}}/api/token/
+Content-Type: application/json
+
+{"username": "{{usuario}}", "password": "{{senha}}"}
+
+### Listar sem token
+# esperado: 401
+GET {{host}}/api/projetos/
+
+### Listar projetos
+# esperado: 200
+GET {{host}}/api/projetos/
+Authorization: Token {{token}}
+
+### Criar projeto
+# esperado: 201
+POST {{host}}/api/projetos/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "PRJ-DEMO-01",
+  "nome": "Projeto demonstracao",
+  "tipo_projeto": "WEB",
+  "cliente": "Cliente",
+  "gerente": "Gerente",
+  "inicio": "2030-01-10",
+  "previsao_termino": "2030-06-30",
+  "orcamento": "1500.00"
+}
+
+### Ver projeto
+# esperado: 200
+GET {{host}}/api/projetos/{{id}}/
+Authorization: Token {{token}}
+
+### Alterar tudo
+# esperado: 200
+PUT {{host}}/api/projetos/{{id}}/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{
+  "codigo": "PRJ-DEMO-01",
+  "nome": "Projeto atualizado",
+  "tipo_projeto": "WEB",
+  "cliente": "Cliente",
+  "gerente": "Gerente",
+  "inicio": "2030-01-10",
+  "previsao_termino": "2030-06-30",
+  "orcamento": "1500.00"
+}
+
+### Alterar um campo
+# esperado: 200
+PATCH {{host}}/api/projetos/{{id}}/
+Authorization: Token {{token}}
+Content-Type: application/json
+
+{"nome": "Projeto alterado"}
+
+### Excluir projeto
+# esperado: 204
+DELETE {{host}}/api/projetos/{{id}}/
+Authorization: Token {{token}}
+
+### Projetos por linguagem
+# esperado: 200
+GET {{host}}/api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=PYTHON
+
+### Linguagem inválida
+# esperado: 400
+GET {{host}}/api/projetos/por-linguagem/?inicio=2026-01-01&fim=2026-12-31&linguagem=RUBY
+
+### Tarefas de um projeto
+# esperado: 200
+GET {{host}}/api/projetos/1/tarefas/
+
+### Projeto que não existe
+# esperado: 404
+GET {{host}}/api/projetos/99999/tarefas/
+
+### Tarefas de um colaborador
+# esperado: 200
+GET {{host}}/api/tarefas/colaborador/?responsavel=Bruno%20Costa
+
+### Relatório anual
+# esperado: 200
+GET {{host}}/api/relatorio/ano/?ano=2026
+
+### Método não permitido
+# esperado: 405
+POST {{host}}/api/relatorio/ano/?ano=2026
+
